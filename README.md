@@ -1,80 +1,111 @@
 # certiphy-ai
 
-MCP server for EU AI Act compliance evaluation of physical AI systems — robots, autonomous vehicles, industrial automation. Agent-first: a deterministic orchestrator decomposes an evaluation and dispatches specialized subagents for risk classification, obligation routing, sim-to-real validation, and audit reporting.
+MCP server for EU AI Act compliance evaluation of physical AI systems — robots, autonomous vehicles, industrial automation. Agent-first: a deterministic orchestrator dispatches a Claude-backed risk classifier, then hands its typed output to a compliance assessor that routes the obligations that follow.
 
-**Status:** foundation committed; subagent implementations in progress.
+**Status:** gate met. Two subagents joined by a typed dependency edge, a deterministic orchestrator, and both locked demo systems pinned as regression tests.
 
-## What's committed vs in flight
+## What it does
 
-This is an active build. The foundation is intentional and narrow; the LLM path is the work still open.
+Describe a system. Get back its risk tier, the legal route, and every obligation with a citation.
+
+| | Highway Pilot L3 | Logistics Humanoid |
+| --- | --- | --- |
+| Risk tier | High-risk, Article 6(1) | High-risk, Article 6(1) |
+| Annex I act | Reg. (EU) 2019/2144, vehicle type-approval (Section B) | Reg. (EU) 2023/1230, machinery (Section A) |
+| AI Act requirements, Arts. 9–15 | Via type-approval acts, not directly | Directly |
+| Legal requirements routed | 5 | 15 |
+| Technical standards routed | 2 | 3 |
+
+Same tier, different legal routes. Article 2(2) applies only a handful of AI Act articles directly to Section B products like vehicles, so the requirements arrive through type-approval instead. The system encodes that as data, and the demos prove it. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## What's committed
 
 | Layer | State | What it is |
 | --- | --- | --- |
-| Typed contracts (`src/governance_mcp/subagents/base.py`) | **Committed** | Frozen Pydantic I/O; generic `Subagent[TInput, TOutput]`; typed `RiskClassifier` → `ComplianceAssessor` handoff via `ComplianceAssessorInput.from_classification()` |
-| Architecture (`docs/ARCHITECTURE.md`) | **Committed** | Knowledge/reasoning separation; multi-regime extension path |
-| Knowledge seam (`src/governance_mcp/knowledge/eu_ai_act.json`) | **Seam committed** | Jurisdictional obligations live as data, not code. Article 6(1)(a) automotive pathway content is the next fill — file is present so the load path is real |
-| Subagent `execute()` implementations | **In flight** | Stubs exist; Claude calls + contract validation not yet wired |
-| Orchestrator routing | **In flight** | Stub; will route on typed fields (`risk_tier`), never call the LLM |
-| MCP `evaluate_compliance` tool | **Scaffold** | Server boots; end-to-end evaluation not implemented |
-
-Scope discipline: contracts and architecture first, then one working LLM subagent, then the handoff edge. Not a dashboard of half-built agents.
+| Typed contracts (`subagents/base.py`, `vocabulary.py`) | **Committed** | Frozen Pydantic I/O; generic `Subagent[TInput, TOutput]`; typed handoff via `ComplianceAssessorInput.from_classification()` |
+| Knowledge (`knowledge/eu_ai_act.json`) | **Committed** | Obligation sets, all five tiers, Annex I Sections A and B, two Annex I acts, all eight Annex III areas. Validated on load |
+| `RiskClassifier` | **Committed** | Claude with structured output; schema generated from the knowledge file; refusal fallback |
+| `ComplianceAssessor` | **Committed** | Deterministic obligation routing over versioned knowledge |
+| Orchestrator | **Committed** | Exhaustive routing on `risk_tier`; human-review policy on typed fields |
+| MCP `evaluate_compliance` tool | **Committed** | End-to-end evaluation, JSON result |
+| `sim_to_real_evaluator`, `audit_reporter` | Stub | Not wired into the orchestrator |
 
 ## Design rationale
 
 Three constraints shape the system:
 
 1. **Orchestrator stays deterministic.** It reads typed fields and routes. It does not call the model.
-2. **LLM calls live inside subagent `execute()` only.** Reasoning is localized; composition is checkable at the type boundary.
-3. **Knowledge is data.** Obligation sets for a jurisdiction live in JSON. A second regime is a knowledge-file change, not a rewrite of the subagents.
+2. **LLM calls live inside one subagent.** The classifier reasons; the assessor looks up. Composition is checkable at the type boundary.
+3. **Knowledge is data.** A regime's obligations live in JSON, and the classifier's output schema is generated from it, so the model can only name acts the knowledge base holds. A second regime is a knowledge-file change, not a rewrite.
 
-The load-bearing edge is `risk_classifier → compliance_assessor`. That topology — classify by risk tier, then route obligations — is what most tiered AI regimes share. The EU AI Act (Article 6(1)(a) + Annex I automotive pathway) is the first instantiation. Same pattern, swapped knowledge file, extends to OSFI Guideline E-23, ISO 26262 / ISO 21448, dual-use safety cases, and UK AISI-style evaluation frameworks. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+The load-bearing edge is `risk_classifier → compliance_assessor`. That topology, classify by risk tier and then route obligations, is what most tiered AI regimes share. The EU AI Act is the first instantiation. The same pattern with a swapped knowledge file extends to OSFI Guideline E-23, ISO 26262 / ISO 21448, dual-use safety cases, and UK AISI-style evaluation frameworks.
 
-## Definition of done (next gate)
+## Definition of done
 
-A fixed fixture enters and exits the type system cleanly:
-
-1. Input: SAE L3 highway pilot as `RiskClassifierInput` (`system_description`, `deployment_context`, `sector="automotive"`).
-2. `RiskClassifier.execute()` calls Claude; raw output is validated with `RiskClassifierOutput.model_validate` — no coercion on failure.
-3. Output carries `risk_tier`, `applicable_pathway`, `reasoning`, `confidence`.
-4. Handoff: `ComplianceAssessorInput.from_classification(output)` — the only sanctioned construction of the assessor payload.
-
-When that gate passes, the artifact demonstrates a working multi-agent edge, not just a typed scaffold.
+| Gate item | Evidence |
+| --- | --- |
+| A fixed fixture enters and exits the type system cleanly | `tests/test_demos.py`, both locked demos |
+| Classifier output is validated with no coercion on failure | `tests/test_risk_classifier.py` |
+| Output carries `risk_tier`, `applicable_pathway`, `annex_i_act`, `reasoning`, `confidence` | `RiskClassifierOutput` |
+| Handoff only through `ComplianceAssessorInput.from_classification()` | `tests/test_orchestrator.py` |
+| Deterministic orchestrator routing | `tests/test_orchestrator.py` |
+| Architecture document | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 
 ## Layout
 
 ```
 src/governance_mcp/
-  server.py              # MCP entry + tool registration
-  orchestrator/          # deterministic routing (stub)
+  server.py                # MCP entry + evaluate_compliance tool
+  vocabulary.py            # shared terms: RiskTier, Obligation
+  orchestrator/            # deterministic routing + review policy
   subagents/
-    base.py              # contracts (committed)
-    risk_classifier.py   # in flight
-    compliance_assessor.py
-    sim_to_real_evaluator.py
-    audit_reporter.py
+    base.py                # typed contracts
+    risk_classifier.py     # the one model call
+    compliance_assessor.py # deterministic obligation routing
+    sim_to_real_evaluator.py  # stub
+    audit_reporter.py         # stub
   knowledge/
-    eu_ai_act.json       # jurisdictional data seam
+    __init__.py            # typed loader, validated on load
+    eu_ai_act.json         # the regime, as data
 docs/
   ARCHITECTURE.md
+tests/                     # offline suite + opt-in live test
 ```
 
 ## Install
 
+Requires Python 3.11 or newer.
+
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env   # set ANTHROPIC_API_KEY when exercising LLM paths
+cp .env.example .env   # set ANTHROPIC_API_KEY
 ```
 
 ## Run
 
 ```bash
-python -m governance_mcp.server
+governance-mcp
 ```
+
+To use it from Claude Code:
+
+```bash
+claude mcp add certiphy-ai -- /absolute/path/to/certiphy-ai/.venv/bin/governance-mcp
+```
+
+Then ask Claude to evaluate a system, for example a Level 3 highway pilot in a passenger car.
 
 ## Test
 
 ```bash
-pytest
+pytest                       # offline, no API calls
+RUN_LIVE=1 pytest -m live -v # classifies both demos with Claude; costs a few cents
 ```
+
+The offline suite replaces the model call with a recorded response and pins everything downstream of it. The live test checks what Claude actually returns for the two demos.
+
+## Scope
+
+Capability demonstration, not legal advice. Application dates follow Regulation (EU) 2024/1689 as enacted; the Digital Omnibus deferral proposal was unresolved when the knowledge file was written.
