@@ -1,1 +1,316 @@
-{}
+{
+  "regime": "EU AI Act",
+  "instrument": "Regulation (EU) 2024/1689",
+  "version": "2026-09-24",
+  "caveats": [
+    "Application dates follow Article 113 of Regulation (EU) 2024/1689 as enacted. The Digital Omnibus proposal to defer high-risk dates was unresolved when this file was written. Verify current dates before relying on them.",
+    "Annex I coverage is limited to the acts listed under annex_i_acts. Other Annex I products are reported as a knowledge gap, not guessed.",
+    "This knowledge base demonstrates a compliance architecture. It is not legal advice."
+  ],
+
+  "obligation_sets": {
+    "general": [
+      {
+        "id": "art4_ai_literacy",
+        "source": "EU AI Act",
+        "requirement": "Ensure staff who operate or use the system have a sufficient level of AI literacy.",
+        "citation": "Art. 4",
+        "kind": "legal_requirement"
+      }
+    ],
+    "high_risk_requirements": [
+      {
+        "id": "art9_risk_management",
+        "source": "EU AI Act",
+        "requirement": "Establish, document and maintain a risk management system across the whole lifecycle.",
+        "citation": "Art. 9",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art10_data_governance",
+        "source": "EU AI Act",
+        "requirement": "Train, validate and test on data sets that are relevant, sufficiently representative and examined for bias and errors.",
+        "citation": "Art. 10",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art11_technical_documentation",
+        "source": "EU AI Act",
+        "requirement": "Draw up technical documentation covering the Annex IV elements before placing the system on the market.",
+        "citation": "Art. 11; Annex IV",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art12_record_keeping",
+        "source": "EU AI Act",
+        "requirement": "Enable automatic logging of events over the system's lifetime.",
+        "citation": "Art. 12",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art13_instructions_for_use",
+        "source": "EU AI Act",
+        "requirement": "Give deployers instructions for use covering capabilities, limitations, accuracy and oversight measures.",
+        "citation": "Art. 13",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art14_human_oversight",
+        "source": "EU AI Act",
+        "requirement": "Design for effective human oversight, including the ability to intervene in or stop the system.",
+        "citation": "Art. 14",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art15_accuracy_robustness_cybersecurity",
+        "source": "EU AI Act",
+        "requirement": "Achieve an appropriate level of accuracy, robustness and cybersecurity, and declare accuracy metrics.",
+        "citation": "Art. 15",
+        "kind": "legal_requirement"
+      }
+    ],
+    "high_risk_provider": [
+      {
+        "id": "art17_quality_management",
+        "source": "EU AI Act",
+        "requirement": "Operate a documented quality management system.",
+        "citation": "Art. 17",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art47_48_declaration_and_ce",
+        "source": "EU AI Act",
+        "requirement": "Issue an EU declaration of conformity and affix the CE marking.",
+        "citation": "Arts. 47–48",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art72_post_market_monitoring",
+        "source": "EU AI Act",
+        "requirement": "Run a post-market monitoring system proportionate to the risks.",
+        "citation": "Art. 72",
+        "kind": "legal_requirement"
+      },
+      {
+        "id": "art73_serious_incidents",
+        "source": "EU AI Act",
+        "requirement": "Report serious incidents to the market surveillance authority.",
+        "citation": "Art. 73",
+        "kind": "legal_requirement"
+      }
+    ]
+  },
+
+  "tiers": {
+    "prohibited": {
+      "article": "Article 5",
+      "applies_from": "2025-02-02",
+      "includes": [],
+      "obligations": [
+        {
+          "id": "art5_prohibition",
+          "source": "EU AI Act",
+          "requirement": "The practice may not be placed on the market, put into service or used in the Union.",
+          "citation": "Art. 5",
+          "kind": "legal_requirement"
+        }
+      ]
+    },
+    "high_risk_annex_i": {
+      "article": "Article 6(1)",
+      "applies_from": "2027-08-02",
+      "includes": [],
+      "obligations": []
+    },
+    "high_risk_annex_iii": {
+      "article": "Article 6(2)",
+      "applies_from": "2026-08-02",
+      "includes": ["general", "high_risk_requirements", "high_risk_provider"],
+      "obligations": [
+        {
+          "id": "art43_internal_control",
+          "source": "EU AI Act",
+          "requirement": "Assess conformity by internal control under Annex VI. Biometric systems may require a notified body under Annex VII.",
+          "citation": "Art. 43(1)–(2)",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "art49_registration",
+          "source": "EU AI Act",
+          "requirement": "Register the system in the EU database before placing it on the market.",
+          "citation": "Art. 49(1)",
+          "kind": "legal_requirement"
+        }
+      ]
+    },
+    "limited": {
+      "article": "Article 50",
+      "applies_from": "2026-08-02",
+      "includes": ["general"],
+      "obligations": [
+        {
+          "id": "art50_1_interaction_disclosure",
+          "source": "EU AI Act",
+          "requirement": "Design the system so people are told they are interacting with an AI system, unless that is obvious from context.",
+          "citation": "Art. 50(1)",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "art50_2_synthetic_content_marking",
+          "source": "EU AI Act",
+          "requirement": "Mark synthetic audio, image, video or text outputs in a machine-readable, detectable format.",
+          "citation": "Art. 50(2)",
+          "kind": "legal_requirement"
+        }
+      ]
+    },
+    "minimal": {
+      "article": "Article 95",
+      "applies_from": null,
+      "includes": ["general"],
+      "obligations": [
+        {
+          "id": "art95_codes_of_conduct",
+          "source": "EU AI Act",
+          "requirement": "Voluntarily apply some or all high-risk requirements through a code of conduct.",
+          "citation": "Art. 95",
+          "kind": "voluntary"
+        }
+      ]
+    }
+  },
+
+  "annex_i_sections": {
+    "A": {
+      "summary": "Annex I Section A product: AI Act high-risk requirements apply directly and are assessed inside the product's own conformity procedure.",
+      "includes": ["general", "high_risk_requirements", "high_risk_provider"],
+      "obligations": [
+        {
+          "id": "art43_3_sectoral_conformity",
+          "source": "EU AI Act",
+          "requirement": "Assess the AI Act high-risk requirements within the product's sectoral conformity assessment procedure.",
+          "citation": "Art. 43(3); Art. 8(2)",
+          "kind": "legal_requirement"
+        }
+      ]
+    },
+    "B": {
+      "summary": "Annex I Section B product: only Article 6(1), Articles 102–109 and Article 112 apply directly. AI Act requirements reach the product through the sector's own type-approval acts.",
+      "includes": [],
+      "obligations": [
+        {
+          "id": "art2_2_sectoral_integration",
+          "source": "EU AI Act",
+          "requirement": "Apply AI Act high-risk requirements as they are integrated into the sectoral regulation's delegated and implementing acts, and track those acts as they are adopted.",
+          "citation": "Art. 2(2); Arts. 102–109",
+          "kind": "legal_requirement"
+        }
+      ]
+    }
+  },
+
+  "annex_i_acts": {
+    "reg_2019_2144_vehicle_gsr": {
+      "title": "Regulation (EU) 2019/2144, General Safety Regulation for motor vehicle type-approval",
+      "sector": "automotive",
+      "annex_i_section": "B",
+      "obligations": [
+        {
+          "id": "gsr_automated_vehicle_type_approval",
+          "source": "Regulation (EU) 2019/2144",
+          "requirement": "Obtain EU type-approval for the vehicle including its automated driving function before registration and sale.",
+          "citation": "Reg. (EU) 2019/2144, Art. 11",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "unece_r157_alks",
+          "source": "UN Regulation No. 157",
+          "requirement": "Approve the Level 3 function against the Automated Lane Keeping Systems regulation, including its safety management system audit and in-service monitoring.",
+          "citation": "UN R157",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "unece_r155_cybersecurity",
+          "source": "UN Regulation No. 155",
+          "requirement": "Hold a certified Cyber Security Management System and type-approve the vehicle for cybersecurity.",
+          "citation": "UN R155, applied via Reg. (EU) 2019/2144",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "unece_r156_software_updates",
+          "source": "UN Regulation No. 156",
+          "requirement": "Operate a Software Update Management System covering over-the-air updates to the automated function.",
+          "citation": "UN R156, applied via Reg. (EU) 2019/2144",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "iso_26262",
+          "source": "ISO 26262",
+          "requirement": "Demonstrate functional safety of the electrical and electronic systems behind the function.",
+          "citation": "ISO 26262:2018",
+          "kind": "technical_standard"
+        },
+        {
+          "id": "iso_21448",
+          "source": "ISO 21448",
+          "requirement": "Demonstrate safety of the intended functionality, including perception and decision limits in the operational design domain.",
+          "citation": "ISO 21448:2022",
+          "kind": "technical_standard"
+        }
+      ]
+    },
+    "reg_2023_1230_machinery": {
+      "title": "Regulation (EU) 2023/1230, Machinery Regulation (replaces Directive 2006/42/EC from 20 January 2027)",
+      "sector": "machinery and robotics",
+      "annex_i_section": "A",
+      "obligations": [
+        {
+          "id": "machinery_annex_i_part_a",
+          "source": "Regulation (EU) 2023/1230",
+          "requirement": "Machinery whose machine-learned behaviour ensures safety functions is listed in Annex I Part A and needs notified-body conformity assessment.",
+          "citation": "Reg. (EU) 2023/1230, Annex I, Part A",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "machinery_ehsr",
+          "source": "Regulation (EU) 2023/1230",
+          "requirement": "Meet the essential health and safety requirements, including those for autonomous mobile machinery, human–machine interaction and evolving behaviour.",
+          "citation": "Reg. (EU) 2023/1230, Annex III",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "iso_10218",
+          "source": "ISO 10218",
+          "requirement": "Meet safety requirements for industrial robots and robot systems.",
+          "citation": "ISO 10218-1 and -2",
+          "kind": "technical_standard"
+        },
+        {
+          "id": "iso_ts_15066",
+          "source": "ISO/TS 15066",
+          "requirement": "Keep contact forces and pressures within the limits set for collaborative operation.",
+          "citation": "ISO/TS 15066:2016",
+          "kind": "technical_standard"
+        },
+        {
+          "id": "iso_13482",
+          "source": "ISO 13482",
+          "requirement": "Apply safety requirements for robots in close physical contact with people, the reference for humanoid form factors.",
+          "citation": "ISO 13482:2014",
+          "kind": "technical_standard"
+        }
+      ]
+    }
+  },
+
+  "annex_iii_areas": [
+    {"point": 1, "title": "Biometrics", "scope": "remote biometric identification, biometric categorisation, emotion recognition"},
+    {"point": 2, "title": "Critical infrastructure", "scope": "safety components in managing critical digital infrastructure, road traffic, or the supply of water, gas, heating or electricity"},
+    {"point": 3, "title": "Education and vocational training", "scope": "admission, assessment of learning outcomes, proctoring"},
+    {"point": 4, "title": "Employment and workers management", "scope": "recruitment, promotion and termination decisions, task allocation, performance monitoring"},
+    {"point": 5, "title": "Essential private and public services", "scope": "eligibility for public benefits, creditworthiness, life and health insurance pricing, emergency call triage"},
+    {"point": 6, "title": "Law enforcement", "scope": "risk assessment of individuals, evidence reliability, profiling in investigations"},
+    {"point": 7, "title": "Migration, asylum and border control", "scope": "risk assessment, examination of applications, identification at borders"},
+    {"point": 8, "title": "Administration of justice and democratic processes", "scope": "assisting judicial decisions, influencing elections or voting behaviour"}
+  ]
+}

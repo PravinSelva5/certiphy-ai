@@ -15,7 +15,22 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
+
+from governance_mcp.vocabulary import Confidence, Obligation, RiskTier
+
+__all__ = [
+    "ComplianceAssessorInput",
+    "ComplianceAssessorOutput",
+    "Obligation",
+    "RiskClassifierInput",
+    "RiskClassifierOutput",
+    "RiskTier",
+    "Subagent",
+    "SubagentInput",
+    "SubagentOutput",
+    "SystemProfile",
+]
 
 
 # --- Contract primitives -----------------------------------------------------
@@ -76,10 +91,9 @@ class Subagent(ABC, Generic[TInput, TOutput]):
 # --- Concrete contracts: the risk_classifier -> compliance_assessor edge -----
 #
 # These live here (rather than in each subagent module) so the dependency edge
-# is readable in one place. The knowledge they reason over (Annex III data,
-# sectoral law mappings) lives in eu_ai_act.json, not in these types — keeping
-# knowledge and reasoning separate so a second jurisdiction is a data change,
-# not a code change.
+# is readable in one place. The knowledge they reason over (Annex I acts,
+# Annex III areas, obligation sets) lives in eu_ai_act.json, not in these
+# types, so a second jurisdiction is a data change, not a code change.
 
 
 class SystemProfile(BaseModel):
@@ -96,23 +110,7 @@ class SystemProfile(BaseModel):
     description: str
     deployment_context: str  # e.g. "passenger vehicle, public roads"
     autonomy_level: str  # free-text or enum-like, e.g. "SAE L3"
-    # Extension point: add structured capability/sector tags here as the
-    # classifier grows. Kept loose deliberately for the gate build.
-
-
-
-# A small, explicit vocabulary for risk tiers keeps routing deterministic.
-# (Using a Literal rather than str so the orchestrator's branches are
-# exhaustive-checkable.)
-from typing import Literal
-
-RiskTier = Literal[
-        "prohibited",
-        "high_risk_annex_i",
-        "high_risk_annex_iii",
-        "limited",
-        "minimal"
-]
+    sector: str  # e.g. "automotive", "industrial logistics"
 
 
 class RiskClassifierInput(SubagentInput):
@@ -120,20 +118,54 @@ class RiskClassifierInput(SubagentInput):
     deployment_context: str
     sector: str
 
+    @classmethod
+    def from_profile(cls, profile: SystemProfile) -> RiskClassifierInput:
+        """The single sanctioned construction from a user-facing profile."""
+        return cls(
+            system_description=(
+                f"{profile.name}: {profile.description} "
+                f"Autonomy: {profile.autonomy_level}."
+            ),
+            deployment_context=profile.deployment_context,
+            sector=profile.sector,
+        )
+
 
 class RiskClassifierOutput(SubagentOutput):
     """What the risk_classifier produces.
 
-    `applicable_pathway` is the EU AI Act hook (e.g. '6(1)(a)') that the
-    classifier identified; `reasoning` carries the LLM's reasoning for audit.
-    The orchestrator reads `risk_tier` to decide whether to route onward to the
-    compliance_assessor.
+    `applicable_pathway` is the EU AI Act article the classifier identified;
+    `annex_i_act` names the knowledge-file entry for the Annex I Union
+    harmonisation act when there is one; `reasoning` carries the model's
+    reasoning for audit. The orchestrator reads `risk_tier` and `confidence`
+    to decide where the result goes next.
     """
 
     risk_tier: RiskTier
-    applicable_pathway: str
+    applicable_pathway: str = Field(
+        description=(
+            "Article of Regulation (EU) 2024/1689 that places the system in its "
+            "tier, e.g. '6(1)', '6(2)', '50' or '5(1)(f)'."
+        )
+    )
+    annex_i_act: str | None = Field(
+        description=(
+            "Knowledge-base key of the Annex I Union harmonisation act covering "
+            "the product. Only for risk_tier 'high_risk_annex_i'; null when the "
+            "tier is anything else or the act is not in the knowledge base."
+        )
+    )
     reasoning: str
-    confidence: Literal["high", "medium", "low"]
+    confidence: Confidence
+
+    @model_validator(mode="after")
+    def _act_only_for_annex_i(self) -> RiskClassifierOutput:
+        if self.annex_i_act is not None and self.risk_tier != "high_risk_annex_i":
+            raise ValueError(
+                "annex_i_act is set but risk_tier is "
+                f"{self.risk_tier!r}; only 'high_risk_annex_i' names an Annex I act"
+            )
+        return self
 
 
 class ComplianceAssessorInput(SubagentInput):
@@ -154,20 +186,18 @@ class ComplianceAssessorInput(SubagentInput):
         return cls(classification=output)
 
 
-class Obligation(BaseModel):
-    """A single routed compliance obligation."""
-
-    model_config = {"frozen": True}
-
-    source: str  # e.g. "GSR 2019/2144", "ISO 26262"
-    requirement: str
-    citation: str  # article/clause for traceability
-
-
 class ComplianceAssessorOutput(SubagentOutput):
-    """What the compliance_assessor produces: the routed obligation set."""
+    """What the compliance_assessor produces: the routed obligation set.
+
+    `knowledge_version` makes the result reproducible: the same classification
+    against the same knowledge version always yields the same obligations.
+    `knowledge_gaps` names anything the knowledge base could not resolve.
+    """
 
     risk_tier: RiskTier
     applicable_article: str
+    applies_from: str | None
     obligations: list[Obligation]
+    knowledge_gaps: list[str]
+    knowledge_version: str
     summary: str
