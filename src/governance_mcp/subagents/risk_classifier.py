@@ -1,36 +1,94 @@
 """Risk classification subagent.
 
-Calls Claude inside execute(), then validates the raw tool payload against
-RiskClassifierOutput. The orchestrator never sees untyped LLM text — only a
-frozen Pydantic object (or a ValidationError).
+The only subagent that calls the model. Claude returns structured output whose
+schema is generated from the knowledge file, so it can only name Annex I acts
+the knowledge base contains. The response is validated into a frozen
+RiskClassifierOutput; the orchestrator never sees untyped model text.
 """
 
 from __future__ import annotations
 
-import anthropic
+from typing import Any, Literal, Optional
 
+import anthropic
+from pydantic import Field, create_model
+
+from governance_mcp.knowledge import Knowledge, load_knowledge
 from governance_mcp.subagents.base import (
     RiskClassifierInput,
     RiskClassifierOutput,
     Subagent,
 )
 
-# Forced tool name — Claude must call this tool; we never parse free text.
-_TOOL_NAME = "record_risk_classification"
+DEFAULT_MODEL = "claude-opus-5"
 
-_SYSTEM_PROMPT = """\
-You are an EU AI Act risk classifier for physical AI systems (robots, vehicles,
-industrial automation).
+# Server-side refusal fallback: if the model declines, the API re-runs the
+# request on a fallback model inside the same call.
+_FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
-Choose exactly one risk_tier from the tool schema enum. Guidance:
-- high_risk_annex_i: AI safety component of a product covered by Annex I Union
-  harmonisation legislation (e.g. type-approved motor vehicles) — Article 6(1)(a).
-- high_risk_annex_iii: standalone high-risk use listed in Annex III.
-- prohibited / limited / minimal: only when those regimes clearly apply.
 
-Put the legal hook in applicable_pathway (e.g. "6(1)(a)"). Justify in reasoning.
-Set confidence honestly (high / medium / low).
-"""
+class ClassificationError(RuntimeError):
+    """The classifier could not produce a valid classification."""
+
+
+class ClassificationRefused(ClassificationError):
+    """The model, and any fallback, declined the request."""
+
+
+def build_output_model(knowledge: Knowledge) -> type[RiskClassifierOutput]:
+    """RiskClassifierOutput with annex_i_act narrowed to the knowledge file's keys.
+
+    Structured output constrains generation to this schema, so the model cannot
+    invent an act. Adding an act to the JSON widens the schema with no code change.
+    """
+    keys = tuple(sorted(knowledge.annex_i_acts))
+    act_key: Any = Literal[keys]  # type: ignore[valid-type]
+    field = RiskClassifierOutput.model_fields["annex_i_act"]
+    return create_model(
+        "RiskClassification",
+        __base__=RiskClassifierOutput,
+        annex_i_act=(Optional[act_key], Field(description=field.description)),
+    )
+
+
+def build_system_prompt(knowledge: Knowledge) -> str:
+    """Render the classifier's instructions from the knowledge file."""
+    acts = "\n".join(
+        f"- {key}: {act.title} ({act.sector})"
+        for key, act in sorted(knowledge.annex_i_acts.items())
+    )
+    areas = "\n".join(
+        f"{area.point}. {area.title}: {area.scope}"
+        for area in knowledge.annex_iii_areas
+    )
+    return f"""\
+You classify physical AI systems under the {knowledge.regime} ({knowledge.instrument}).
+
+Choose exactly one risk_tier:
+- prohibited: a practice banned by Article 5.
+- high_risk_annex_i: Article 6(1). The AI system is a safety component of a product, or is itself a product, covered by Union harmonisation legislation in Annex I, and that product must undergo third-party conformity assessment.
+- high_risk_annex_iii: Article 6(2). The system's use case is listed in Annex III.
+- limited: only the Article 50 transparency obligations apply.
+- minimal: none of the above.
+
+Annex I acts in this knowledge base, by annex_i_act key:
+{acts}
+
+Annex III areas:
+{areas}
+
+For high_risk_annex_i, set annex_i_act to the key of the listed act that covers the product. If the product falls under an Annex I act that is not listed, set annex_i_act to null and name the act in reasoning. For every other tier, annex_i_act is null.
+
+Put the article that places the system in its tier in applicable_pathway, for example "6(1)". Explain the decisive facts in reasoning. If the description leaves a decisive fact open, say which one and set confidence to low; low confidence sends the result to a human reviewer."""
+
+
+def _render(payload: RiskClassifierInput) -> str:
+    return (
+        "Classify this system.\n\n"
+        f"system_description: {payload.system_description}\n"
+        f"deployment_context: {payload.deployment_context}\n"
+        f"sector: {payload.sector}"
+    )
 
 
 class RiskClassifier(Subagent[RiskClassifierInput, RiskClassifierOutput]):
@@ -40,51 +98,46 @@ class RiskClassifier(Subagent[RiskClassifierInput, RiskClassifierOutput]):
         self,
         client: anthropic.AsyncAnthropic | None = None,
         *,
-        model: str = "claude-sonnet-4-20250514",
+        model: str = DEFAULT_MODEL,
+        knowledge: Knowledge | None = None,
+        refusal_fallback: bool = True,
     ) -> None:
-        # Inject a client in tests; production uses ANTHROPIC_API_KEY from env.
+        # Inject a client in tests; production resolves credentials from the
+        # environment (ANTHROPIC_API_KEY, or an `ant auth login` profile).
         self._client = client or anthropic.AsyncAnthropic()
         self._model = model
+        self._knowledge = knowledge or load_knowledge()
+        self._output_model = build_output_model(self._knowledge)
+        self._system_prompt = build_system_prompt(self._knowledge)
+        self._refusal_fallback = refusal_fallback
 
     @property
     def name(self) -> str:
         return "risk_classifier"
 
     async def execute(self, payload: RiskClassifierInput) -> RiskClassifierOutput:
-        response = await self._client.messages.create(
+        fallback: dict[str, Any] = (
+            {"betas": [_FALLBACK_BETA], "fallbacks": "default"}
+            if self._refusal_fallback
+            else {}
+        )
+        response = await self._client.beta.messages.parse(
             model=self._model,
-            max_tokens=1024,
-            system=_SYSTEM_PROMPT,
-            tools=[
-                {
-                    "name": _TOOL_NAME,
-                    "description": (
-                        "Record the final EU AI Act risk classification."
-                    ),
-                    # Same shape as RiskClassifierOutput — Claude fills these fields.
-                    "input_schema": RiskClassifierOutput.model_json_schema(),
-                }
-            ],
-            # Force the tool: no prose-only answers that skip the contract.
-            tool_choice={"type": "tool", "name": _TOOL_NAME},
-            messages=[
-                {
-                    "role": "user",
-                    "content": (
-                        "Classify this physical AI system under the EU AI Act.\n\n"
-                        f"system_description: {payload.system_description}\n"
-                        f"deployment_context: {payload.deployment_context}\n"
-                        f"sector: {payload.sector}"
-                    ),
-                }
-            ],
+            max_tokens=16000,
+            system=self._system_prompt,
+            messages=[{"role": "user", "content": _render(payload)}],
+            output_format=self._output_model,
+            **fallback,
         )
 
-        for block in response.content:
-            if block.type == "tool_use" and block.name == _TOOL_NAME:
-                # Contract gate: wrong enum / missing field → ValidationError.
-                return RiskClassifierOutput.model_validate(block.input)
+        if response.stop_reason == "refusal":
+            raise ClassificationRefused(f"{self.name}: the model declined to classify")
 
-        raise RuntimeError(
-            f"{self.name}: expected a tool_use block named {_TOOL_NAME!r}"
-        )
+        parsed = response.parsed_output
+        if parsed is None:
+            raise ClassificationError(
+                f"{self.name}: no structured output (stop_reason={response.stop_reason!r})"
+            )
+        # Hand the rest of the pipeline the plain contract type, not the
+        # knowledge-narrowed subclass used to constrain generation.
+        return RiskClassifierOutput.model_validate(parsed.model_dump())

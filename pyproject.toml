@@ -9,10 +9,10 @@ description = "MCP server for EU AI Act compliance evaluation of physical AI sys
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "mcp",
-    "anthropic",
-    "pydantic",
-    "python-dotenv",
+    "mcp>=2.2,<3",          # 2.x renamed FastMCP to MCPServer
+    "anthropic>=1.8,<2",    # beta.messages.parse with server-side fallbacks
+    "pydantic>=2.7,<3",
+    "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]
@@ -30,3 +30,6 @@ packages = ["src/governance_mcp"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+markers = [
+    "live: calls the Claude API and costs money; skipped unless RUN_LIVE=1",
+]
