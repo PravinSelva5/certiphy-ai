@@ -34,7 +34,7 @@ async def test_l3_highway_pilot_routes_through_type_approval(run_pipeline, l3_hi
     assert result.requires_human_review is False
     assert result.classification.annex_i_act == "reg_2019_2144_vehicle_gsr"
     assert result.assessment.applicable_article == "Article 6(1)"
-    assert result.assessment.applies_from == "2027-08-02"
+    assert result.assessment.applies_from == "2028-08-02"
 
     assert {
         "gsr_automated_vehicle_type_approval",

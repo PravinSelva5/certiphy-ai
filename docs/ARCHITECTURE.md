@@ -78,23 +78,25 @@ without a code change.
 
 ## One tier, two legal routes
 
-Both demo systems classify as Article 6(1) high-risk. They still get different
-obligations, because the AI Act reaches them by different routes.
+Article 6(1) high-risk products get different obligations depending on whether
+their sectoral legislation sits in Annex I Section A or Section B.
 
-| | Highway Pilot L3 | Logistics Humanoid |
-|---|---|---|
-| Annex I act | Reg. (EU) 2019/2144, vehicle type-approval | Reg. (EU) 2023/1230, machinery |
-| Annex I section | B | A |
-| AI Act requirements (Arts. 9–15) | Not directly. Via type-approval acts | Directly |
-| Conformity assessment | Vehicle type-approval | Inside the machinery procedure, Art. 43(3) |
-| Legal requirements routed | 5 | 15 |
-| Technical standards routed | 2 | 3 |
+| | Highway Pilot L3 |
+|---|---|
+| Annex I act | Reg. (EU) 2019/2144, vehicle type-approval |
+| Annex I section | B |
+| AI Act requirements (Arts. 9–15) | Not directly. Via type-approval acts |
+| Conformity assessment | Vehicle type-approval |
+| Legal requirements routed | 5 |
+| Technical standards routed | 2 |
+
+Reg. (EU) 2026/1744 moved the Machinery Regulation to Annex I Section B, and the humanoid obligation set is being re-derived.
 
 Article 2(2) is why. For products under Annex I Section B, which covers vehicles,
 aviation, rail and marine equipment, only Article 6(1), Articles 102–109 and
 Article 112 apply directly. The AI Act's requirements are instead written into
-the sectoral regulation's own delegated acts. Section A products, machinery
-among them, get the requirements directly.
+the sectoral regulation's own delegated acts. Section A products get the
+requirements directly.
 
 The rule lives in `annex_i_sections` in the knowledge file, not in code. The
 assessor composes a tier's obligations with the section's and the act's, and the

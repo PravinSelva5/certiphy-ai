@@ -3,7 +3,7 @@
   "instrument": "Regulation (EU) 2024/1689",
   "version": "2026-09-24",
   "caveats": [
-    "Application dates follow Article 113 of Regulation (EU) 2024/1689 as enacted. The Digital Omnibus proposal to defer high-risk dates was unresolved when this file was written. Verify current dates before relying on them.",
+    "High-risk application dates follow Regulation (EU) 2026/1744 (entered into force 27 Jul 2026): 2027-12-02 for Annex III and 2028-08-02 for Annex I. Regulation (EU) 2026/1744 also moved Regulation (EU) 2023/1230 (machinery) to Annex I Section B; the machinery obligation set is pending re-derivation.",
     "Annex I coverage is limited to the acts listed under annex_i_acts. Other Annex I products are reported as a knowledge gap, not guessed.",
     "This knowledge base demonstrates a compliance architecture. It is not legal advice."
   ],
@@ -118,13 +118,13 @@
     },
     "high_risk_annex_i": {
       "article": "Article 6(1)",
-      "applies_from": "2027-08-02",
+      "applies_from": "2028-08-02",
       "includes": [],
       "obligations": []
     },
     "high_risk_annex_iii": {
       "article": "Article 6(2)",
-      "applies_from": "2026-08-02",
+      "applies_from": "2027-12-02",
       "includes": ["general", "high_risk_requirements", "high_risk_provider"],
       "obligations": [
         {
