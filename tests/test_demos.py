@@ -4,9 +4,10 @@ The model call is replaced by a recorded response, so these tests pin the
 deterministic half of the pipeline: given this classification, exactly these
 obligations are routed. tests/test_live.py checks what Claude actually returns.
 
-The two demos are chosen because they diverge. Both are Article 6(1) high-risk,
-but a vehicle sits in Annex I Section B and a machine in Section A, and the AI
-Act reaches them by different legal routes.
+Both demos are Article 6(1) high-risk and, since Regulation (EU) 2026/1744
+moved the Machinery Regulation to Annex I Section B, both sit in Section B.
+Article 2(2) therefore applies none of the AI Act's high-risk requirements to
+either directly; they arrive through different sectoral acts.
 """
 
 from __future__ import annotations
@@ -48,8 +49,8 @@ async def test_l3_highway_pilot_routes_through_type_approval(run_pipeline, l3_hi
 
 
 async def test_l3_highway_pilot_gets_no_direct_ai_act_requirements(run_pipeline, l3_highway_pilot):
-    # Article 2(2): for Section B products only Art. 6(1), 102-109 and 112 apply
-    # directly. Even Article 4 AI literacy arrives through type-approval instead.
+    # Article 2(2) as amended by Reg. (EU) 2026/1744: for Section B products only
+    # Art. 6(1), Art. 60a and Arts. 102-112 apply directly. Even Article 4 AI literacy arrives through type-approval instead.
     result = await run_pipeline(l3_highway_pilot.profile, l3_highway_pilot.recorded_classification)
 
     assert not (AI_ACT_REQUIREMENTS & ids(result))
@@ -57,26 +58,38 @@ async def test_l3_highway_pilot_gets_no_direct_ai_act_requirements(run_pipeline,
     assert "Section B" in result.assessment.summary
 
 
-async def test_humanoid_routes_ai_act_requirements_and_machinery(run_pipeline, humanoid_logistics):
+async def test_humanoid_routes_through_machinery_regulation(run_pipeline, humanoid_logistics):
     result = await run_pipeline(humanoid_logistics.profile, humanoid_logistics.recorded_classification)
 
     assert result.disposition == "obligations_routed"
+    assert result.route == ["risk_classifier", "compliance_assessor"]
     assert result.requires_human_review is False
     assert result.classification.annex_i_act == "reg_2023_1230_machinery"
+    assert result.assessment.applicable_article == "Article 6(1)"
+    assert result.assessment.applies_from == "2028-08-02"
 
-    routed = ids(result)
-    assert AI_ACT_REQUIREMENTS <= routed
-    assert {
-        "art4_ai_literacy",
-        "art17_quality_management",
-        "art43_3_sectoral_conformity",
+    assert ids(result) == {
+        "art2_2_sectoral_integration",
         "machinery_annex_i_part_a",
         "machinery_ehsr",
+        "machinery_ai_ehsr",
         "iso_10218",
         "iso_ts_15066",
         "iso_13482",
-    } <= routed
-    assert "art2_2_sectoral_integration" not in routed
+    }
+
+
+async def test_humanoid_gets_no_direct_ai_act_requirements(run_pipeline, humanoid_logistics) -> None:
+    # Reg. (EU) 2026/1744 moved Reg. (EU) 2023/1230 to Annex I Section B. The AI
+    # Act requirements now reach the robot through Machinery Regulation Art. 8
+    # delegated acts, not directly, and its conformity procedure is no longer
+    # the AI Act's Art. 43(3) Section A route.
+    result = await run_pipeline(humanoid_logistics.profile, humanoid_logistics.recorded_classification)
+    routed = ids(result)
+
+    assert not (AI_ACT_REQUIREMENTS & routed)
+    assert not {"art4_ai_literacy", "art17_quality_management", "art43_3_sectoral_conformity"} & routed
+    assert "Section B" in result.assessment.summary
 
 
 async def test_obligations_are_ordered_law_before_standards(run_pipeline, humanoid_logistics):
