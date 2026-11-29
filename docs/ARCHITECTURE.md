@@ -81,22 +81,39 @@ without a code change.
 Article 6(1) high-risk products get different obligations depending on whether
 their sectoral legislation sits in Annex I Section A or Section B.
 
-| | Highway Pilot L3 |
-|---|---|
-| Annex I act | Reg. (EU) 2019/2144, vehicle type-approval |
-| Annex I section | B |
-| AI Act requirements (Arts. 9–15) | Not directly. Via type-approval acts |
-| Conformity assessment | Vehicle type-approval |
-| Legal requirements routed | 5 |
-| Technical standards routed | 2 |
+| | Highway Pilot L3 | Logistics Humanoid |
+|---|---|---|
+| Annex I act | Reg. (EU) 2019/2144, vehicle type-approval | Reg. (EU) 2023/1230, machinery |
+| Annex I section | B | B (moved from A by Reg. (EU) 2026/1744) |
+| AI Act requirements (Arts. 9–15) | Not directly. Via type-approval acts | Not directly. Via delegated acts under Machinery Regulation Art. 8 |
+| Conformity assessment | Vehicle type-approval | Machinery notified body, Art. 25(2) |
+| Legal requirements routed | 5 | 4 |
+| Technical standards routed | 2 | 3 |
 
-Reg. (EU) 2026/1744 moved the Machinery Regulation to Annex I Section B, and the humanoid obligation set is being re-derived.
+Article 2(2) is why. As amended by Reg. (EU) 2026/1744, it means that for
+products under Annex I Section B (vehicles, aviation, rail, marine equipment and
+now machinery) only Article 6(1), Article 60a and Articles 102–112 apply
+directly. Articles 57–59 apply only once the requirements are integrated into
+the sectoral legislation. The AI Act's requirements are instead written into the
+sectoral legislation: for vehicles through the type-approval acts, and for
+machinery through delegated acts amending Annex III of Reg. (EU) 2023/1230,
+which apply by 2 August 2028. Section A products get the requirements directly.
+No act in the knowledge base sits in Section A any more, so that route is
+defined but not exercised by a demo.
 
-Article 2(2) is why. For products under Annex I Section B, which covers vehicles,
-aviation, rail and marine equipment, only Article 6(1), Articles 102–109 and
-Article 112 apply directly. The AI Act's requirements are instead written into
-the sectoral regulation's own delegated acts. Section A products get the
-requirements directly.
+## Known ambiguities
+
+The Section B route for machinery follows the consolidated text of
+Reg. (EU) 2024/1689 as amended by Reg. (EU) 2026/1744. These points in that
+text are unsettled. The knowledge file takes the position shown for each, and
+they should be checked before anyone relies on the output.
+
+| Provision | Ambiguity | Position taken |
+|---|---|---|
+| Annex I, as amended | 2026/1744 deleted Directive 2006/42/EC from Section A and added Reg. (EU) 2023/1230 to Section B. Machinery is still governed by the Directive until the Regulation applies in January 2027, and that Directive is now listed in neither section. Recital (42) of 2026/1744 says the reference was "moved … and updated", but no operative text covers the interim. | Machinery is modelled under 2023/1230 in Section B only. The practical effect is small, because Article 6(1) obligations apply from 2 August 2028. |
+| Art. 111(2) | Article 2(2) now applies Article 111 directly to Section B products. Article 111(2) relieves high-risk systems placed on the market before Chapter III applies unless their design changes significantly. Chapter III does not apply directly to Section B products, so how this interacts with the Machinery Regulation's delegated acts is unclear. | Not routed as an obligation. |
+| Arts. 57–59 | Article 2(2) applies the AI regulatory sandbox provisions to Section B products only "in so far as" the high-risk requirements have been integrated into the sectoral legislation. For machinery that depends on the delegated acts under Article 8 of Reg. (EU) 2023/1230, and the knowledge base does not track whether they have been adopted. | Not routed as an obligation. |
+| Arts. 60a and 110 | Both apply directly to Section B products, but neither places a duty on the provider. Article 60a lets Member States adopt real-world testing frameworks, and Article 110 amends Directive (EU) 2020/1828 on representative actions. | Named in the Section B summary, not routed as obligations. |
 
 The rule lives in `annex_i_sections` in the knowledge file, not in code. The
 assessor composes a tier's obligations with the section's and the act's, and the

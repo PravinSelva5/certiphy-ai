@@ -94,8 +94,8 @@ HUMANOID_LOGISTICS = Demo(
         "reasoning": (
             "Machine-learned behaviour ensures safety functions, which places the "
             "robot in Annex I Part A of Regulation (EU) 2023/1230 and requires "
-            "notified-body conformity assessment. That regulation is Annex I "
-            "Section A legislation, so Article 6(1) applies."
+            "notified-body conformity assessment. Since Regulation (EU) 2026/1744 "
+            "that regulation is listed in Annex I Section B, so Article 6(1) applies."
         ),
         "confidence": "high",
     },

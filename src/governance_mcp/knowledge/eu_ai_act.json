@@ -1,9 +1,10 @@
 {
   "regime": "EU AI Act",
   "instrument": "Regulation (EU) 2024/1689",
-  "version": "2026-09-24",
+  "version": "2026-11-28",
   "caveats": [
-    "High-risk application dates follow Regulation (EU) 2026/1744 (entered into force 27 Jul 2026): 2027-12-02 for Annex III and 2028-08-02 for Annex I. Regulation (EU) 2026/1744 also moved Regulation (EU) 2023/1230 (machinery) to Annex I Section B; the machinery obligation set is pending re-derivation.",
+    "High-risk application dates follow Regulation (EU) 2026/1744 (entered into force 27 Jul 2026): 2027-12-02 for Annex III and 2028-08-02 for Annex I. Regulation (EU) 2026/1744 also deleted Directive 2006/42/EC from Annex I Section A and added Regulation (EU) 2023/1230 (machinery) to Section B. Section A and B routes follow Article 2(2) and Annex I of the consolidated text 02024R1689-20260727.",
+    "Regulation (EU) 2023/1230 is dated here as applying from 20 January 2027, the date practitioners and authorities apply. The text of its Article 54 as retrieved from the Publications Office reads 14 January 2027. Verify against the Official Journal and any corrigendum before relying on either date.",
     "Annex I coverage is limited to the acts listed under annex_i_acts. Other Annex I products are reported as a knowledge gap, not guessed.",
     "This knowledge base demonstrates a compliance architecture. It is not legal advice."
   ],
@@ -13,8 +14,8 @@
       {
         "id": "art4_ai_literacy",
         "source": "EU AI Act",
-        "requirement": "Ensure staff who operate or use the system have a sufficient level of AI literacy.",
-        "citation": "Art. 4",
+        "requirement": "Take measures to support the AI literacy of staff and others who operate or use the system on the provider's or deployer's behalf, taking account of their knowledge, experience, training and the context of use. No specific level of AI literacy has to be guaranteed for any individual.",
+        "citation": "Art. 4(1), as replaced by Reg. (EU) 2026/1744",
         "kind": "legal_requirement"
       }
     ],
@@ -195,14 +196,14 @@
       ]
     },
     "B": {
-      "summary": "Annex I Section B product: only Article 6(1), Articles 102–109 and Article 112 apply directly. AI Act requirements reach the product through the sector's own type-approval acts.",
+      "summary": "Annex I Section B product: only Article 6(1), Article 60a and Articles 102–112 apply directly, and Articles 57–59 only in so far as the high-risk requirements have been integrated into the sectoral legislation. AI Act requirements reach the product through that sectoral legislation.",
       "includes": [],
       "obligations": [
         {
           "id": "art2_2_sectoral_integration",
           "source": "EU AI Act",
-          "requirement": "Apply AI Act high-risk requirements as they are integrated into the sectoral regulation's delegated and implementing acts, and track those acts as they are adopted.",
-          "citation": "Art. 2(2); Arts. 102–109",
+          "requirement": "Apply AI Act high-risk requirements as they are integrated into the sectoral legislation and its delegated and implementing acts, and track those acts as they are adopted.",
+          "citation": "Art. 2(2), as amended by Reg. (EU) 2026/1744",
           "kind": "legal_requirement"
         }
       ]
@@ -262,20 +263,27 @@
     "reg_2023_1230_machinery": {
       "title": "Regulation (EU) 2023/1230, Machinery Regulation (replaces Directive 2006/42/EC from 20 January 2027)",
       "sector": "machinery and robotics",
-      "annex_i_section": "A",
+      "annex_i_section": "B",
       "obligations": [
         {
           "id": "machinery_annex_i_part_a",
           "source": "Regulation (EU) 2023/1230",
-          "requirement": "Machinery whose machine-learned behaviour ensures safety functions is listed in Annex I Part A and needs notified-body conformity assessment.",
-          "citation": "Reg. (EU) 2023/1230, Annex I, Part A",
+          "requirement": "Machinery with embedded systems whose self-evolving, machine-learned behaviour ensures safety functions is listed in Annex I Part A and needs notified-body conformity assessment.",
+          "citation": "Reg. (EU) 2023/1230, Art. 25(2); Annex I, Part A, points 5–6",
           "kind": "legal_requirement"
         },
         {
           "id": "machinery_ehsr",
           "source": "Regulation (EU) 2023/1230",
           "requirement": "Meet the essential health and safety requirements, including those for autonomous mobile machinery, human–machine interaction and evolving behaviour.",
-          "citation": "Reg. (EU) 2023/1230, Annex III",
+          "citation": "Reg. (EU) 2023/1230, Art. 8; Annex III",
+          "kind": "legal_requirement"
+        },
+        {
+          "id": "machinery_ai_ehsr",
+          "source": "Regulation (EU) 2023/1230",
+          "requirement": "Meet the AI-specific essential health and safety requirements that Commission delegated acts add to Annex III. They reflect AI Act Chapter III Section 2 and Articles 17, 19, 72 and 73, and apply by 2 August 2028. Until AI standards are referenced under the Machinery Regulation, AI Act harmonised standards and common specifications give presumption of conformity.",
+          "citation": "Reg. (EU) 2023/1230, Art. 8, third and fourth paragraphs; Art. 20(10); both inserted by Reg. (EU) 2026/1744, Art. 3",
           "kind": "legal_requirement"
         },
         {
