@@ -8,17 +8,15 @@ MCP server for EU AI Act compliance evaluation of physical AI systems — robots
 
 Describe a system. Get back its risk tier, the legal route, and every obligation with a citation.
 
-| | Highway Pilot L3 |
-| --- | --- |
-| Risk tier | High-risk, Article 6(1) |
-| Annex I act | Reg. (EU) 2019/2144, vehicle type-approval (Section B) |
-| AI Act requirements, Arts. 9–15 | Via type-approval acts, not directly |
-| Legal requirements routed | 5 |
-| Technical standards routed | 2 |
+| | Highway Pilot L3 | Logistics Humanoid |
+| --- | --- | --- |
+| Risk tier | High-risk, Article 6(1) | High-risk, Article 6(1) |
+| Annex I act | Reg. (EU) 2019/2144, vehicle type-approval (Section B) | Reg. (EU) 2023/1230, machinery (Section B) |
+| AI Act requirements, Arts. 9–15 | Via type-approval acts, not directly | Via Machinery Regulation Annex III delegated acts, not directly |
+| Legal requirements routed | 5 | 4 |
+| Technical standards routed | 2 | 3 |
 
-Reg. (EU) 2026/1744 moved the Machinery Regulation to Annex I Section B, and the humanoid obligation set is being re-derived.
-
-Article 2(2) applies only a handful of AI Act articles directly to Section B products like vehicles, so the requirements arrive through type-approval instead. The system encodes that as data. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Same tier, same section, different sectoral routes. Article 2(2) applies only a handful of AI Act articles directly to Section B products, so the requirements arrive through each sector's own legislation. Reg. (EU) 2026/1744 moved the Machinery Regulation from Section A to Section B, so the humanoid now takes this route too. The system encodes that as data. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## What's committed
 
