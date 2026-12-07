@@ -28,6 +28,7 @@ Same tier, same section, different sectoral routes. Article 2(2) applies only a 
 | `ComplianceAssessor` | **Committed** | Deterministic obligation routing over versioned knowledge |
 | Orchestrator | **Committed** | Exhaustive routing on `risk_tier`; human-review policy on typed fields |
 | MCP `evaluate_compliance` tool | **Committed** | End-to-end evaluation, JSON result |
+| Evaluation harness (`evals/`) | **Committed** | 23 adversarial cases with expected tier, legal route and Annex I act; offline and live runner; results in SQLite with `queries.sql`; no live results yet |
 | `sim_to_real_evaluator`, `audit_reporter` | Stub | Not wired into the orchestrator |
 
 ## Design rationale
@@ -67,6 +68,11 @@ src/governance_mcp/
   knowledge/
     __init__.py            # typed loader, validated on load
     eu_ai_act.json         # the regime, as data
+  evals/
+    cases.json             # adversarial descriptions + expected labels
+    recordings.json        # classifier outputs replayed offline
+    runner.py              # pushes each case through the orchestrator
+    store.py, queries.sql  # SQLite results and the reports over them
 docs/
   ARCHITECTURE.md
 tests/                     # offline suite + opt-in live test
@@ -105,6 +111,21 @@ RUN_LIVE=1 pytest -m live -v # classifies both demos with Claude; costs a few ce
 ```
 
 The offline suite replaces the model call with a recorded response and pins everything downstream of it. The live test checks what Claude actually returns for the two demos.
+
+## Evaluate
+
+```bash
+python -m governance_mcp.evals                  # offline, free; appends a run to evals.db
+python -m governance_mcp.evals --live           # classifies all 23 cases with Claude
+python -m governance_mcp.evals --live --record  # and saves the outputs for offline replay
+sqlite3 -header -column evals.db < src/governance_mcp/evals/queries.sql
+```
+
+**No live results exist yet.** Claude has not been run against these cases. Every recording in `recordings.json` restates its case's expected label, so the offline run scores 100% by construction. That checks the deterministic pipeline and the scoring, not the classifier. The first real numbers will come from `--live`, and `--live --record` replaces the recordings with what Claude actually answered.
+
+Of the 23 cases, 16 have a settled label and 7 have a label that is itself debatable (each carries a `debatable` note in `cases.json`). Headline accuracy, the misclassifications and the route errors cover only the 16 settled cases. The 7 debatable ones are listed separately as model answer beside label and are never scored.
+
+CI replays the recordings on every pull request. It checks that every case runs through the pipeline and that each score matches what the recordings and labels imply. It never asserts an accuracy figure, so recordings with real misses do not fail the build.
 
 ## Scope
 
