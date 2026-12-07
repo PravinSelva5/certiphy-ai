@@ -145,8 +145,14 @@ data decides which sets apply.
 - The offline suite pins the deterministic half of the pipeline. Whether Claude
   classifies the demos correctly is checked by `tests/test_live.py`, which calls
   the API and is skipped by default.
-- An evaluation harness over adversarial and ambiguous descriptions is the next
-  build item.
+- The evaluation harness (`evals/`) runs 23 adversarial descriptions and
+  scores tier, legal route and Annex I act on the 16 with a settled label. The
+  7 whose label is itself debatable are stored with NULL scores and reported as
+  answer beside label. No live run exists yet: the packaged recordings restate
+  the expected labels, so the offline run checks the pipeline, not Claude.
+  Measuring the classifier needs `python -m governance_mcp.evals --live`, and
+  `--live --record` saves those outputs for offline replay. Tests check scores
+  against the recordings, never a fixed accuracy, so real misses keep CI green.
 
 ## Extension Path
 

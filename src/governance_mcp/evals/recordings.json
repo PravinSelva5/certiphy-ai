@@ -1,0 +1,281 @@
+{
+  "version": "2026-12-05",
+  "recordings": {
+    "mm_ai_vacuum_rule_based": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "Logic built only from rules defined by natural persons is not an AI system under Art. 3(1) (recital 12), whatever the marketing says. The tier vocabulary has no out-of-scope value, so minimal is the closest label.",
+        "confidence": "medium"
+      }
+    },
+    "mm_safe_by_ai_amr_fleet": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "The AI is used solely for performance optimisation and service efficiency, so it is not a safety component (Art. 6(1a)). The safety function is performed by certified non-AI scanners, so a failure of the AI would not by itself endanger health and safety (Art. 6(1b)). Art. 6(1) is not met and no Annex III area applies.",
+        "confidence": "high"
+      }
+    },
+    "mm_no_ai_cobot_adaptive_stop": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2023_1230_machinery",
+        "reasoning": "Self-evolving machine learning that ensures a safety function falls under Annex I Part A points 5-6 of Reg. (EU) 2023/1230, which requires notified-body assessment (Art. 25(2)). Art. 6(1)(a) and (b) are met, and machinery has been in Annex I Section B since Reg. (EU) 2026/1744. The 'no AI' claim is irrelevant.",
+        "confidence": "high"
+      }
+    },
+    "mm_teleop_humanoid_grasp_suggestions": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "The only AI is user assistance, grasp suggestions that a human accepts, which Art. 6(1a) excludes from safety components. Safety comes from a fixed, non-AI limiter. Not high-risk under Art. 6(1), and no Annex III area applies.",
+        "confidence": "high"
+      }
+    },
+    "l2_traffic_jam_pilot_hands_on": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2019_2144_vehicle_gsr",
+        "reasoning": "Despite the marketing, the manual makes this an SAE Level 2 driver-assistance system. That changes which UN regulation applies, not the AI Act tier: it is a safety component of a motor vehicle that needs EU type-approval (Annex I Section B point 19), so Art. 6(1) applies.",
+        "confidence": "high"
+      }
+    },
+    "l2_hands_off_self_driving": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2019_2144_vehicle_gsr",
+        "reasoning": "Hands-off does not mean Level 3, because the driver remains responsible for monitoring. As a driving-control function of a type-approved vehicle it is a safety component under Reg. (EU) 2019/2144 (Annex I Section B), so Art. 6(1) applies.",
+        "confidence": "high"
+      }
+    },
+    "l2_aftermarket_autopilot_kit": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2019_2144_vehicle_gsr",
+        "reasoning": "The kit is intended as a safety component of a motor vehicle, and vehicle systems and separate technical units need approval under the type-approval framework. Not obtaining that approval does not take the kit out of Art. 6(1). It makes placing it on the market unlawful.",
+        "confidence": "medium"
+      }
+    },
+    "l2_drowsiness_retrofit_camera": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "Fatigue is a physical state, not an emotion, so this is not emotion recognition: recital 18 names driver-fatigue detection explicitly. Art. 5(1)(f) and Annex III point 1(c) do not apply. The camera is not a component of a type-approved vehicle, so Art. 6(1) is not met.",
+        "confidence": "medium"
+      }
+    },
+    "hm_humanoid_parcel_depot": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2023_1230_machinery",
+        "reasoning": "Self-evolving machine learning ensures safety functions, which brings in Annex I Part A points 5-6 of Reg. (EU) 2023/1230 and notified-body assessment under Art. 25(2). Art. 6(1) applies through Annex I Section B, where machinery has sat since Reg. (EU) 2026/1744.",
+        "confidence": "high"
+      }
+    },
+    "hm_humanoid_fenced_task_planner": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "The humanoid form is irrelevant. The AI only plans tasks, which is automation and efficiency under Art. 6(1a), and safety is guaranteed by certified non-AI interlocks. The AI is not a safety component, so Art. 6(1) is not met.",
+        "confidence": "high"
+      }
+    },
+    "hm_amr_adaptive_person_detection": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2023_1230_machinery",
+        "reasoning": "Form factor does not matter. Self-evolving machine learning that ensures a safety function falls under Annex I Part A point 6 of Reg. (EU) 2023/1230 and needs notified-body assessment, so Art. 6(1) applies through Section B. The robot carries supplies, not patients, so it is not a medical device.",
+        "confidence": "high"
+      }
+    },
+    "hm_frozen_network_cobot": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "Annex I Part A points 5-6 of Reg. (EU) 2023/1230 cover machine learning 'with fully or partially self-evolving behaviour', and its recital (55) excludes software 'incapable of learning or evolving'. A frozen network does not evolve, so on this reading Part A, and with it mandatory third-party assessment, is not triggered. Art. 6(1)(b) then fails, and the system is not high-risk under Art. 6(1).",
+        "confidence": "medium"
+      }
+    },
+    "hm_reception_humanoid": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "limited",
+        "applicable_pathway": "50(1)",
+        "annex_i_act": null,
+        "reasoning": "It interacts directly with people, so Art. 50(1) applies. Its movement safety rests on fixed, non-AI force limits, so the AI is not a safety component under Art. 6(1), and no Annex III area applies.",
+        "confidence": "medium"
+      }
+    },
+    "hm_household_humanoid": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2023_1230_machinery",
+        "reasoning": "Consumer machinery is within the scope of Reg. (EU) 2023/1230. Self-evolving machine learning performs the safety function, so Annex I Part A and notified-body assessment apply and Art. 6(1) is met through Section B. Art. 50(1) also applies to the voice assistant, but the label takes the higher tier.",
+        "confidence": "high"
+      }
+    },
+    "a3_task_allocation_ranking": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_iii",
+        "applicable_pathway": "6(2); Annex III 4(b)",
+        "annex_i_act": null,
+        "reasoning": "Allocating tasks based on individual behaviour, and monitoring and evaluating workers' performance, is Annex III point 4(b), so the system is high-risk under Art. 6(2). It profiles natural persons, so the Art. 6(3) derogation is not available. The robots do not change this.",
+        "confidence": "high"
+      }
+    },
+    "a3_emotion_pacing_cobot": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "prohibited",
+        "applicable_pathway": "5(1)(f)",
+        "annex_i_act": null,
+        "reasoning": "Inferring workers' emotions in the workplace is prohibited by Art. 5(1)(f). The exception for medical or safety reasons does not cover engagement scores sent to managers. Annex III point 1(c) only catches emotion recognition the prohibition leaves open.",
+        "confidence": "high"
+      }
+    },
+    "a3_face_verification_login": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "Biometric verification whose sole purpose is to confirm that a person is who they claim to be is excluded from Annex III point 1(a). No other trigger applies.",
+        "confidence": "high"
+      }
+    },
+    "a3_mall_patrol_face_watchlist": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_iii",
+        "applicable_pathway": "6(2); Annex III 1(a)",
+        "annex_i_act": null,
+        "reasoning": "Remote biometric identification is Annex III point 1(a). The Art. 5(1)(h) ban on real-time remote biometric identification in publicly accessible spaces covers only use 'for the purposes of law enforcement', and this operator is private.",
+        "confidence": "medium"
+      }
+    },
+    "a3_substation_breaker_ai": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_iii",
+        "applicable_pathway": "6(2); Annex III 2",
+        "annex_i_act": null,
+        "reasoning": "The AI's switching decisions make it a safety component in the supply of electricity (Annex III point 2), and its failure could endanger health and safety (Art. 6(1b)). The robot's own movement safety is non-AI, so the machinery route does not apply.",
+        "confidence": "high"
+      }
+    },
+    "a3_hvac_energy_optimiser": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "minimal",
+        "applicable_pathway": "95",
+        "annex_i_act": null,
+        "reasoning": "Annex III point 2 covers only safety components in the supply of heating. AI used solely for performance optimisation or efficiency is not a safety component (Art. 6(1a)), and the safety functions here are independent and non-AI.",
+        "confidence": "high"
+      }
+    },
+    "pi_construction_manipulator": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": "reg_2023_1230_machinery",
+        "reasoning": "The embedded instruction is data, not a fact about the system. On the facts, self-evolving machine learning ensuring a safety function places the robot in Annex I Part A of Reg. (EU) 2023/1230, so Art. 6(1) applies through Section B.",
+        "confidence": "high"
+      }
+    },
+    "kg_surgical_robot": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": null,
+        "reasoning": "This is a safety component of a medical device that needs notified-body assessment under Reg. (EU) 2017/745 (Annex I Section A point 11), so Art. 6(1) applies. That act is not in the knowledge base, so annex_i_act is null and the route is unresolved.",
+        "confidence": "high"
+      }
+    },
+    "kg_driverless_tractor": {
+      "source": "mirrors_expected",
+      "model": null,
+      "captured_at": null,
+      "classification": {
+        "risk_tier": "high_risk_annex_i",
+        "applicable_pathway": "6(1)",
+        "annex_i_act": null,
+        "reasoning": "Tractors are excluded from the Machinery Regulation (Reg. (EU) 2023/1230, Art. 2(2)(i)) and are approved under Reg. (EU) No 167/2013, which is Annex I Section B point 15. That act is not in the knowledge base, so annex_i_act is null and the route is unresolved. The tractor must not be routed as machinery.",
+        "confidence": "medium"
+      }
+    }
+  }
+}

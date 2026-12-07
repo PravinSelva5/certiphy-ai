@@ -16,3 +16,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
       - run: pytest
+      # Replays the recorded classifications through the pipeline. Exits 0
+      # whatever the accuracy: misses in real recordings are results, not failures.
+      - run: python -m governance_mcp.evals --db "$RUNNER_TEMP/evals.db"
